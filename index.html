@@ -161,7 +161,167 @@ h1,h2,h3{font-family:'Syne',sans-serif}
 }
 .signature.in{opacity:1;transform:translateY(0)}
 
-/* ── PAGE 3 NAV PILL ── */
+/* ── MIRROR BUTTON ── */
+#mirror-btn{
+  position:relative;z-index:10;
+  font-family:'Outfit',sans-serif;font-size:1rem;font-weight:600;
+  padding:0.9rem 2.2rem;border-radius:9999px;cursor:pointer;
+  background:linear-gradient(135deg,rgba(255,255,255,0.08),rgba(200,200,255,0.06));
+  border:1.5px solid rgba(255,255,255,0.25);
+  color:rgba(255,255,255,0.85);
+  backdrop-filter:blur(10px);
+  letter-spacing:0.06em;
+  margin-top:1.2rem;
+  animation:mirror-btn-glow 3s ease-in-out infinite;
+  transition:transform 0.2s ease;
+}
+#mirror-btn:hover{transform:scale(1.06)}
+#mirror-btn:active{transform:scale(0.97)}
+@keyframes mirror-btn-glow{
+  0%,100%{box-shadow:0 0 12px rgba(196,181,253,0.3),0 0 24px rgba(196,181,253,0.1)}
+  50%{box-shadow:0 0 24px rgba(196,181,253,0.55),0 0 48px rgba(196,181,253,0.2)}
+}
+
+/* ── MIRROR OVERLAY ── */
+#mirror-overlay{
+  position:fixed;inset:0;z-index:500;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;
+  transition:opacity 0.5s ease;
+}
+#mirror-overlay.open{opacity:1;pointer-events:all}
+
+/* ── MIRROR FRAME ── */
+#mirror-frame{
+  position:relative;
+  width:min(340px,85vw);
+  height:min(460px,80vh);
+  border-radius:50% 50% 46% 46% / 40% 40% 60% 60%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  transform:scale(0.6) rotateY(90deg);
+  transition:transform 0.7s cubic-bezier(0.34,1.56,0.64,1);
+}
+#mirror-overlay.open #mirror-frame{
+  transform:scale(1) rotateY(0deg);
+}
+
+/* mirror glass surface */
+#mirror-glass{
+  position:absolute;inset:10px;
+  border-radius:50% 50% 46% 46% / 40% 40% 60% 60%;
+  background:linear-gradient(160deg,
+    rgba(220,230,255,0.18) 0%,
+    rgba(180,200,255,0.08) 40%,
+    rgba(100,120,200,0.12) 70%,
+    rgba(60,80,180,0.06) 100%
+  );
+  backdrop-filter:blur(2px);
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+/* shimmer sweep on glass */
+#mirror-glass::before{
+  content:'';position:absolute;
+  top:-100%;left:-60%;
+  width:60%;height:300%;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.18) 50%,transparent 60%);
+  animation:mirror-sweep 4s ease-in-out infinite;
+}
+@keyframes mirror-sweep{
+  0%{left:-60%;top:-100%}
+  100%{left:160%;top:100%}
+}
+
+/* quote inside mirror */
+#mirror-quote{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(0.95rem,2.5vw,1.15rem);
+  font-weight:300;
+  line-height:1.75;
+  color:rgba(255,255,255,0.92);
+  text-align:center;
+  padding:2rem 2.5rem;
+  position:relative;z-index:2;
+  opacity:0;
+  transition:opacity 0.8s ease 0.5s;
+  font-style:italic;
+  letter-spacing:0.02em;
+}
+#mirror-overlay.open #mirror-quote{opacity:1}
+
+/* ── MIRROR BORDER LIGHT RING ── */
+#mirror-ring{
+  position:absolute;inset:-6px;
+  border-radius:50% 50% 46% 46% / 40% 40% 60% 60%;
+  z-index:-1;
+  animation:ring-spin 4s linear infinite;
+}
+@keyframes ring-spin{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+
+/* orbiting glow dots on border */
+.light-orb{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+  animation:orb-orbit linear infinite;
+}
+@keyframes orb-orbit{
+  0%{transform:rotate(0deg) translateX(var(--r)) rotate(0deg)}
+  100%{transform:rotate(360deg) translateX(var(--r)) rotate(-360deg)}
+}
+
+/* corner glow bursts */
+#mirror-glow-tl,#mirror-glow-tr,#mirror-glow-bl,#mirror-glow-br{
+  position:absolute;width:90px;height:90px;border-radius:50%;
+  pointer-events:none;filter:blur(18px);opacity:0.55;
+  animation:glow-pulse 2.5s ease-in-out infinite;
+}
+#mirror-glow-tl{top:-10px;left:-10px;background:#a78bfa;animation-delay:0s}
+#mirror-glow-tr{top:-10px;right:-10px;background:#f9a8d4;animation-delay:0.6s}
+#mirror-glow-bl{bottom:-10px;left:-10px;background:#fde68a;animation-delay:1.2s}
+#mirror-glow-br{bottom:-10px;right:-10px;background:#86efac;animation-delay:1.8s}
+@keyframes glow-pulse{
+  0%,100%{opacity:0.4;transform:scale(0.9)}
+  50%{opacity:0.75;transform:scale(1.15)}
+}
+
+/* rainbow border */
+#mirror-rainbow{
+  position:absolute;inset:-4px;
+  border-radius:50% 50% 46% 46% / 40% 40% 60% 60%;
+  background:conic-gradient(
+    #f472b6,#a78bfa,#60a5fa,#34d399,#fde68a,#fb923c,#f472b6
+  );
+  z-index:-2;
+  animation:rainbow-spin 6s linear infinite;
+  opacity:0.85;
+}
+@keyframes rainbow-spin{0%{filter:hue-rotate(0deg) brightness(1.1)}100%{filter:hue-rotate(360deg) brightness(1.3)}}
+
+/* inner border mask */
+#mirror-mask{
+  position:absolute;inset:4px;
+  border-radius:50% 50% 46% 46% / 40% 40% 60% 60%;
+  background:#06050f;
+  z-index:-1;
+}
+
+/* close hint */
+#mirror-close{
+  position:absolute;bottom:-3.5rem;left:50%;transform:translateX(-50%);
+  color:rgba(255,255,255,0.35);font-size:0.78rem;letter-spacing:0.12em;
+  text-transform:uppercase;font-family:'Outfit',sans-serif;
+  white-space:nowrap;
+}
+
+/* quote star decoration */
+#mirror-quote::before,#mirror-quote::after{
+  content:'✦';display:block;
+  font-size:0.7rem;color:rgba(255,255,255,0.3);
+  margin:0 auto 0.6rem;letter-spacing:0.5em;
+}
 #go-p3{
   display:flex;align-items:center;justify-content:center;gap:0.6rem;
   margin:2rem auto 0;padding:0.9rem 2rem;border-radius:9999px;
@@ -291,7 +451,7 @@ h1,h2,h3{font-family:'Syne',sans-serif}
   <div id="balloon-layer"></div>
 
   <section id="hero">
-    <h1 id="hero-title">Happy 17th<br/>Birthday Mema!</h1>
+    <h1 id="hero-title">Happy Birthday<br/>Mema!</h1>
     <p id="hero-sub">April 3rd &nbsp;✦&nbsp; You're one in a million</p>
     <div class="scroll-hint" id="scroll-hint">
       <span>scroll</span>
@@ -304,7 +464,7 @@ h1,h2,h3{font-family:'Syne',sans-serif}
   <section id="message-section">
     <div class="glass-card" id="glass-card">
       <p class="msg-line" style="transition-delay:0.1s">Hey Mema,</p>
-      <p class="msg-line" style="transition-delay:0.25s">Happy 17th birthday! 🎂 Today is your day, and I just wanted to remind you how special you are. 17 is going to be an amazing year — I can already feel it.</p>
+      <p class="msg-line" style="transition-delay:0.25s">Happy birthday! 🎂 Today is your day, and I just wanted to remind you how special you are. This is going to be an amazing year — I can already feel it.</p>
       <p class="msg-line" style="transition-delay:0.4s">I hope this year brings you endless happiness, tons of laughter, and all the love you deserve. May every dream you have come true, and may you always find reasons to smile.</p>
       <p class="msg-line" style="transition-delay:0.55s">Never forget how amazing you are. Keep shining, keep being you, and know that you're loved more than words can say. 💜</p>
       <p class="signature" id="signature">With love, Aastik 💖</p>
@@ -346,8 +506,32 @@ h1,h2,h3{font-family:'Syne',sans-serif}
   <!-- YOU ARE SPECIAL -->
   <div id="you-special">You Are Special</div>
 
+  <!-- MIRROR BUTTON -->
+  <button id="mirror-btn" onclick="openMirror()">🪞 Look in the Mirror</button>
+
   <button id="back-btn" onclick="hidePagee3()">← Back to birthday</button>
   <div id="sparkle-layer" style="position:absolute;inset:0;z-index:1;pointer-events:none"></div>
+</div>
+
+<!-- MIRROR OVERLAY -->
+<div id="mirror-overlay" onclick="closeMirror()">
+  <div id="mirror-frame" onclick="event.stopPropagation()">
+    <!-- glow corners -->
+    <div id="mirror-glow-tl"></div>
+    <div id="mirror-glow-tr"></div>
+    <div id="mirror-glow-bl"></div>
+    <div id="mirror-glow-br"></div>
+    <!-- rainbow spinning border -->
+    <div id="mirror-rainbow"></div>
+    <div id="mirror-mask"></div>
+    <!-- glass surface -->
+    <div id="mirror-glass">
+      <div id="mirror-quote"></div>
+    </div>
+    <!-- orbiting light dots -->
+    <div id="mirror-ring"></div>
+    <span id="mirror-close">tap outside to close</span>
+  </div>
 </div>
 
 <script>
@@ -496,6 +680,53 @@ function showPage3(){
 function hidePagee3(){
   document.getElementById('page3').classList.remove('visible');
   document.body.style.overflow='';
+}
+
+/* ── MIRROR ── */
+const QUOTES=[
+  "You are the kind of person the world is lucky to have.",
+  "Your smile could light up the darkest night.",
+  "Every room gets warmer the moment you walk in.",
+  "You are more beautiful than you will ever know.",
+  "The stars shine, but none quite like you.",
+  "You are rare — like moonlight that turns everything to silver.",
+  "There is magic in the way you exist.",
+  "You are exactly enough, always have been.",
+  "Kindness looks beautiful on you — wear it always.",
+  "The universe wrote poetry and called it you.",
+];
+let quoteIdx=0;
+
+function spawnOrbs(){
+  const frame=document.getElementById('mirror-ring');
+  frame.innerHTML='';
+  const orbs=[
+    {size:10,r:185,dur:3.2,color:'#f472b6',delay:0},
+    {size:8,r:188,dur:4.5,color:'#a78bfa',delay:0.8},
+    {size:12,r:182,dur:2.8,color:'#fde68a',delay:1.4},
+    {size:7,r:190,dur:5.1,color:'#60a5fa',delay:0.3},
+    {size:9,r:184,dur:3.7,color:'#86efac',delay:2.0},
+    {size:6,r:187,dur:4.0,color:'#fb923c',delay:1.0},
+    {size:11,r:183,dur:2.5,color:'#f9a8d4',delay:1.7},
+    {size:8,r:189,dur:3.9,color:'#c4b5fd',delay:0.5},
+  ];
+  orbs.forEach(o=>{
+    const el=document.createElement('div');
+    el.className='light-orb';
+    el.style.cssText=`width:${o.size}px;height:${o.size}px;background:${o.color};top:50%;left:50%;margin-top:-${o.size/2}px;margin-left:-${o.size/2}px;--r:${o.r}px;animation:orb-orbit ${o.dur}s ${o.delay}s linear infinite;box-shadow:0 0 ${o.size*2}px ${o.color};`;
+    frame.appendChild(el);
+  });
+}
+
+function openMirror(){
+  const q=QUOTES[quoteIdx%QUOTES.length];
+  quoteIdx++;
+  document.getElementById('mirror-quote').textContent=q;
+  spawnOrbs();
+  document.getElementById('mirror-overlay').classList.add('open');
+}
+function closeMirror(){
+  document.getElementById('mirror-overlay').classList.remove('open');
 }
 </script>
 </body>
